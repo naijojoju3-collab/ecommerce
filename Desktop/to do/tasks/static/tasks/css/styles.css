@@ -1,0 +1,186 @@
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(13, 110, 253, 0.16), transparent 32rem),
+        linear-gradient(135deg, #fff7ed 0%, #eff6ff 48%, #f0fdf4 100%);
+    color: #212529;
+}
+.app-navbar {
+    background: linear-gradient(90deg, #0f172a 0%, #2563eb 45%, #16a34a 100%);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+}
+.dashboard-hero,
+.page-header {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.86), rgba(37, 99, 235, 0.74)),
+        url("https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1600&q=80") center/cover;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 18px 40px rgba(37, 99, 235, 0.22);
+}
+.dashboard-hero .text-muted,
+.dashboard-hero .text-secondary,
+.page-header .text-muted {
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+.dashboard-hero .form-control {
+    border: 0;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+.card {
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.card-header {
+    border: 0;
+    background: linear-gradient(90deg, #ffffff, #eef6ff) !important;
+}
+.task-card {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.95);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.task-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(37, 99, 235, 0.35);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
+}
+.task-image {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    display: block;
+}
+.task-list-image {
+    height: 170px;
+}
+.task-completed {
+    background-color: #f8fafc;
+    border-color: rgba(22, 163, 74, 0.25);
+}
+.task-completed .task-image {
+    filter: saturate(0.65) brightness(0.95);
+}
+.today-task {
+    border-left: 5px solid #f97316;
+}
+.task-controls {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+.task-control {
+    display: block;
+    min-height: 82px;
+    padding: 12px;
+    color: #212529;
+    text-decoration: none;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+.task-control:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+.task-control-title,
+.task-control-text {
+    display: block;
+}
+.task-control-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 8px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #f97316, #2563eb);
+    border-radius: 50%;
+    font-size: 1rem;
+}
+.task-control-title {
+    font-weight: 700;
+}
+.task-control-text {
+    margin-top: 4px;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+.progress {
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+.progress-bar {
+    background: linear-gradient(90deg, #16a34a, #22c55e, #84cc16) !important;
+}
+.badge.text-bg-light {
+    color: #334155 !important;
+    background-color: #e0f2fe !important;
+}
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    color: #0f172a;
+    background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+    border: 1px solid rgba(14, 165, 233, 0.22);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.category-chip .bi {
+    color: #2563eb;
+    font-size: 0.95rem;
+}
+.form-card {
+    border-radius: 18px;
+}
+.form-banner {
+    min-height: 190px;
+    background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.24), rgba(37, 99, 235, 0.16)),
+        url("https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1400&q=80") center/cover;
+}
+.auth-card {
+    border-radius: 18px;
+}
+.auth-banner {
+    min-height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+.login-banner {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.34), rgba(37, 99, 235, 0.18)),
+        url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80");
+}
+.register-banner {
+    background-image:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.34), rgba(22, 163, 74, 0.2)),
+        url("https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80");
+}
+
+@media (max-width: 576px) {
+    .dashboard-hero,
+    .page-header {
+        padding: 20px;
+        border-radius: 14px;
+    }
+    .task-card .card-body {
+        flex-direction: column;
+    }
+    .task-image,
+    .task-list-image {
+        height: 118px;
+    }
+}
