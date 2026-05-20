@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Your orders</h1>
+{% for order in orders %}
+  <a class="card card-body mb-2 text-decoration-none link-dark" href="{{ order.get_absolute_url }}">
+    <div class="d-flex justify-content-between">
+      <span>Order #{{ order.id }}</span>
+      <strong>{{ order.get_status_display }} - Rs. {{ order.total }}</strong>
+    </div>
+  </a>
+{% empty %}
+  <p class="text-muted">No orders yet.</p>
+{% endfor %}
+{% endblock %}

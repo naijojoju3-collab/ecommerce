@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Address{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Address</h1>
+<form method="post" class="card card-body narrow-form">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-dark align-self-start">Save address</button>
+</form>
+{% endblock %}

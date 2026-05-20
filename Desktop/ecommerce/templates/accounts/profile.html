@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h1 class="h3 mb-3">Profile</h1>
+    <form method="post" class="card card-body">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-dark align-self-start">Save profile</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-body">
+      <h2 class="h5">Account tools</h2>
+      <a href="{% url 'accounts:addresses' %}" class="btn btn-outline-dark mb-2">Manage addresses</a>
+      <a href="{% url 'orders:list' %}" class="btn btn-outline-dark">View orders</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

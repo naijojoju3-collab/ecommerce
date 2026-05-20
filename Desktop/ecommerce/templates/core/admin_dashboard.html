@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sales dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Sales dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card card-body"><span class="text-muted">Orders</span><strong class="h3">{{ total_orders }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body"><span class="text-muted">Revenue</span><strong class="h3">Rs. {{ total_revenue }}</strong></div></div>
+  <div class="col-md-4"><div class="card card-body"><span class="text-muted">Low stock</span><strong class="h3">{{ low_stock_products|length }}</strong></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h2 class="h5">Recent orders</h2>
+    {% for order in recent_orders %}
+      <a class="card card-body mb-2 link-dark text-decoration-none" href="{{ order.get_absolute_url }}">
+        <div class="d-flex justify-content-between"><span>#{{ order.id }} {{ order.user }}</span><strong>{{ order.get_status_display }} - Rs. {{ order.total }}</strong></div>
+      </a>
+    {% empty %}<p class="text-muted">No orders yet.</p>{% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <h2 class="h5">Low stock products</h2>
+    {% for product in low_stock_products %}
+      <div class="card card-body mb-2"><div class="d-flex justify-content-between"><span>{{ product.name }}</span><strong>{{ product.stock }} left</strong></div></div>
+    {% empty %}<p class="text-muted">No low stock products.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

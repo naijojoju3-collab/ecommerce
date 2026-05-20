@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Checkout</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <form method="post" class="card card-body">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-dark align-self-start">Create order</button>
+    </form>
+  </div>
+  <aside class="col-lg-4">
+    <div class="card card-body">
+      <h2 class="h5">Order summary</h2>
+      {% for item in items %}
+        <div class="d-flex justify-content-between small border-bottom py-2">
+          <span>{{ item.product.name }} x {{ item.quantity }}</span>
+          <strong>Rs. {{ item.line_total }}</strong>
+        </div>
+      {% endfor %}
+      <div class="d-flex justify-content-between mt-3"><span>Subtotal</span><strong>Rs. {{ subtotal }}</strong></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

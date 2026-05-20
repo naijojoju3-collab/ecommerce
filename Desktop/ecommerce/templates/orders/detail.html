@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3">Order #{{ order.id }}</h1>
+    <p class="text-muted mb-0">Placed {{ order.created_at|date:"M d, Y" }}</p>
+  </div>
+  <span class="badge text-bg-dark">{{ order.get_status_display }}</span>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    {% for item in order.items.all %}
+      <div class="card card-body mb-2">
+        <div class="d-flex justify-content-between">
+          <span>{{ item.product_name }} x {{ item.quantity }}</span>
+          <strong>Rs. {{ item.line_total }}</strong>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <aside class="col-lg-4">
+    <div class="card card-body">
+      <div class="d-flex justify-content-between"><span>Subtotal</span><strong>Rs. {{ order.subtotal }}</strong></div>
+      <div class="d-flex justify-content-between mt-2"><span>Discount</span><strong>Rs. {{ order.discount }}</strong></div>
+      <div class="d-flex justify-content-between mt-3 h5"><span>Total</span><strong>Rs. {{ order.total }}</strong></div>
+      {% if order.payment %}<p class="text-muted mb-0">Payment: {{ order.payment.get_status_display }}</p>{% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}
